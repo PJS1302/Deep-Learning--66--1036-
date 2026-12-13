@@ -2,7 +2,6 @@
 
 import streamlit as st
 import numpy as np
-import cv2
 from PIL import Image
 
 # Import the functions from the modules folder
@@ -21,8 +20,8 @@ if uploaded_image is not None:
     image = Image.open(uploaded_image).convert("RGB")
     rgb_image = np.array(image)
 
-    # Convert RGB image to grayscale
-    gray_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2GRAY)
+    # Convert RGB image to grayscale with the standard luminance weights
+    gray_image = np.dot(rgb_image[..., :3], [0.299, 0.587, 0.114]).astype(np.uint8)
 
     # Select one of the four modules
     selected_module = st.sidebar.selectbox(
