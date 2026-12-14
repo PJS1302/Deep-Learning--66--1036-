@@ -23,8 +23,8 @@ if uploaded_image is not None:
     # Convert RGB image to grayscale with the standard luminance weights
     gray_image = np.dot(rgb_image[..., :3], [0.299, 0.587, 0.114]).astype(np.uint8)
 
-    # Select one of the four modules
-    selected_module = st.sidebar.selectbox(
+    # Let the user choose one module at a time from the sidebar
+    selected_module = st.sidebar.radio(
         "Choose a module",
         ["Image Viewer", "Bits and Bytes", "Image Sampling", "Image Quantization"]
     )
